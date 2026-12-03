@@ -1,0 +1,26 @@
+name: Unpack nomlux website
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack and publish website
+        run: |
+          set -e
+          unzip -o site-main.zip -d .
+          unzip -o site-specs-1.zip -d .
+          unzip -o site-specs-2.zip -d .
+          rm site-main.zip site-specs-1.zip site-specs-2.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish complete nomlux website"
+          git push
