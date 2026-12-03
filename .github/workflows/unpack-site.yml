@@ -15,10 +15,9 @@ jobs:
       - name: Unpack and publish website
         run: |
           set -e
-          unzip -o site-main.zip -d .
-          unzip -o site-specs-1.zip -d .
-          unzip -o site-specs-2.zip -d .
-          rm site-main.zip site-specs-1.zip site-specs-2.zip
+                  curl -fL "https://www.kimi.com/apiv2-files/sign-obj/kimi-fs%2Ffiles%2Fblob%2F38a4a7af3966e8f839786ad2256433c41acb35c372d1b719abf090b1731d408c?filename=nomlux-nlxlight-site.zip&sig=eWRefC1lpj4PM2UPIqFrcEXZZ6pdfDdUp1CypZhUXDk=&t=o" -o website.zip
+          unzip -o website.zip -d .
+          rm website.zip
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
